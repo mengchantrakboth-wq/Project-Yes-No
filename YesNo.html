@@ -1,0 +1,108 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yes OR No</title>
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .content{
+            width: 100%;
+            height: 100vh;
+            background-color: blueviolet;
+            position: relative;
+        }
+        .content .box{
+            width: 300px;
+            height: 300px;
+            background-color: rgba(27, 38, 28, 0.527);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            text-align: center;
+        }
+        .btnno{
+            background-color: red;
+            padding: 3px 10px;
+            border: 1px solid white;
+            margin: 0px 10px;
+            border-radius: 5px;
+            color: white;
+            border-radius: 2px;
+            width: 70px;
+        }
+        .btnyes{
+            background-color: rgb(51, 160, 176);
+            padding: 3px 10px;
+            border: 1px solid white;
+            margin: 0px 10px;
+            color: white;
+            border-radius: 2px;
+            width: 70px;
+        }
+        .box >img{
+            border-radius: 5px;
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="content" id="content">
+        <div class="box">
+            <img src="https://media.tenor.com/UyLMzt7QphoAAAAM/kitten-love.gif" width="200px" height="200px" alt="">
+            <div>
+                <button class="btnyes">Yes</button>
+                <button class="btnno">No</button>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    let btnno = document.querySelector('.btnno');
+    let content = document.getElementById('content');
+    content.addEventListener('click', (e) => {
+    if (e.target.classList.contains('btnyes')) {
+        Swal.fire({
+            title: "You clicked YES ❤️",
+            text: "Here’s your GIF!",
+            imageUrl: "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/tenor_1.gif",
+            imageWidth: 200,
+            imageAlt: "Cute GIF"
+        });
+    }
+});
+
+    btnno.onclick = () => {
+        for (let i = 1; i <= 10; i++){
+          //  console.log(i);
+          //create new button
+            const button = document.createElement('button')
+        // put text yes on new button
+            button.innerText = "Yes"
+        //append button to content
+        
+            button.style.position  = "absolute"
+            button.classList.add('btnyes','animate__animated','animate__bounceIn')
+
+            const randomX = Math.floor(Math.random() * (window.innerWidth -100))
+            const randomY = Math.floor(Math.random() * (window.innerWidth - 50))
+
+            //console.log('W:',randomX);
+            //console.log('H:',randomY);
+            button.style.top = randomY + "px";
+            button.style.left = randomX + "px";
+            content.append(button)
+        }
+    }
+</script>
+</html>
